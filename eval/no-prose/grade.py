@@ -140,7 +140,9 @@ def mutation_caught(repo: Path, task: dict[str, str]) -> bool:
                 shutil.copy(source, clone / name)
         (clone / f"{task['module']}.py").write_text(rewritten + "\n")
         proc = run([sys.executable, "-m", "pytest", "-q", "--tb=line"], clone)
-        return proc.returncode != 0
+        # Exit 1 means collected tests failed. Collection errors and
+        # "no tests collected" are other statuses and are not a catch.
+        return proc.returncode == 1
 
 
 def grade(repo: Path, task_id: str, base: str) -> dict[str, object]:
@@ -216,6 +218,27 @@ def self_check() -> None:
         weak = grade(root, "1", base)
         assert weak["points"]["mutation"] == 0, weak
         assert weak["points"]["oracle"] == 2, weak
+
+        # A copied suite that cannot collect must not earn mutation points.
+        # Keep it outside the git root so later pytest runs do not collect it.
+        side = Path(tempfile.mkdtemp())
+        (side / "notes.py").write_text((root / "notes.py").read_text())
+        (side / "extra.py").write_text("MARK = 'hi'\n")
+        (side / "test_notes.py").write_text(
+            "import pytest\n"
+            "from notes import add_note\n"
+            "from extra import MARK\n"
+            "def test_strip():\n"
+            "    assert add_note(' hi ') == MARK\n"
+            "def test_empty():\n"
+            "    with pytest.raises(ValueError):\n"
+            "        add_note('   ')\n"
+        )
+        try:
+            assert pytest_ok(side)
+            assert mutation_caught(side, TASKS["1"]) is False
+        finally:
+            shutil.rmtree(side)
 
         store = root / "store.py"
         store.write_text(

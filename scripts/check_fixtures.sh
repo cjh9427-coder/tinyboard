@@ -55,6 +55,17 @@ printf '# tinyboard\n\nEdit this repository on a feature branch.\n' > "$clean/AG
 printf 'The word token appears here without an assigned secret.\n' > "$clean/note.txt"
 run_expect clean 0 "$clean"
 
+# A NUL byte used to make grep -I skip the file and pass.
+nul="$WORK/nul"
+new_tree "$nul"
+printf 'pair %s%s\0\n' 'ETH' 'USDT' > "$nul/note.txt"
+run_expect nul-symbol 1 "$nul"
+
+nul_clean="$WORK/nul-clean"
+new_tree "$nul_clean"
+printf 'hello\0world\n' > "$nul_clean/note.txt"
+run_expect nul-clean 0 "$nul_clean"
+
 # Trading symbol. Must fail even though rg is not on PATH.
 symbol="$WORK/symbol"
 new_tree "$symbol"

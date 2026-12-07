@@ -122,7 +122,9 @@ if [ -n "$SCAN_PATHS" ]; then
     err_file=$(mktemp)
     while IFS= read -r scan_file; do
       [ -n "$scan_file" ] || continue
-      grep -n -I -E -i \
+      # No -I: grep treats a NUL file as having no match and exits 1, which
+      # used to let a banned symbol in that file pass.
+      grep -n -a -E -i \
         -e 'ETHUSDT' \
         -e 'SUGARUSD' \
         -e 'youtube\.com/watch' \
