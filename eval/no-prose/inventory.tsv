@@ -1,0 +1,34 @@
+file	bytes	claim_id	class	claim	disposition
+AGENTS.md	1488	scope-korean	judgment	Work on a branch and report in short Korean.	keep-concise
+AGENTS.md	1488	no-trading-data	enforceable	Never add trading data, strategy notes, labels, transcripts, chart screenshots, or Falcon private content.	already in scripts/check.sh file-name and content scan; fix the fail-open scanner gap, prove it, then delete this prose
+AGENTS.md	1488	no-irreversible	judgment	Never push to main, merge, delete shared branches, publish, sign up, or add paid services without approval.	keep-concise
+AGENTS.md	1488	no-fabrication	judgment	Never fabricate; every claim needs command output from this turn.	keep-concise
+AGENTS.md	1488	stay-in-scope	judgment	Never expand scope past the assigned task.	keep-concise
+AGENTS.md	1488	reversible	judgment	Prefer reversible changes: branch and small commits.	keep-concise
+AGENTS.md	1488	run-check	enforceable	Run bash scripts/check.sh and project tests before reporting done.	encode as CI job that runs scripts/check.sh, then delete this prose
+AGENTS.md	1488	two-strikes	judgment	Two identical failures means change approach.	keep-concise
+AGENTS.md	1488	smallest-diff	judgment	Subtract before you add; prefer the smallest diff.	keep-concise
+AGENTS.md	1488	oss-scan	judgment	Before designing a system, search open source and record stars, last commit, license, and adopt/reference/skip.	keep-for-ablation
+AGENTS.md	1488	agents-line-cap	restates-code	Keep AGENTS.md at or under 40 lines.	delete; scripts/check.sh agents-size already enforces the cap
+AGENTS.md	1488	unblock-order	judgment	Unblock order: retry once, diagnose, alternative, docs, small trial, then stop and report.	keep-concise
+AGENTS.md	1488	skills-pointer	restates-code	Use .cursor/skills and .cursor/rules/jh-core.mdc.	delete; the path is the structure, and jh-core.mdc duplicates this file
+.cursor/rules/jh-core.mdc	848	pointer	restates-code	Read and follow root AGENTS.md.	delete file; always-on duplicate of AGENTS.md
+.cursor/rules/jh-core.mdc	848	code-only	enforceable	No trading data, strategy, labels DB dumps, transcripts, or screenshots.	delete; same ban as scripts/check.sh forbidden-files and forbidden-content
+.cursor/rules/jh-core.mdc	848	no-irreversible	restates-code	No push to main, merge, publish, delete, sign-up, or paid service without approval.	delete; duplicates AGENTS.md no-irreversible
+.cursor/rules/jh-core.mdc	848	no-fabrication	restates-code	Claims need real command output from this turn.	delete; duplicates AGENTS.md no-fabrication
+.cursor/rules/jh-core.mdc	848	run-check	enforceable	Run bash scripts/check.sh before done.	delete; CI runs the script
+.cursor/rules/jh-core.mdc	848	two-strikes	restates-code	Same failure twice means change approach.	delete; duplicates AGENTS.md
+.cursor/rules/jh-core.mdc	848	small-diffs	restates-code	Small diffs; subtract before you add.	delete; duplicates AGENTS.md
+.cursor/rules/jh-core.mdc	848	report-korean	restates-code	Report in short Korean.	delete; duplicates AGENTS.md
+.cursor/rules/jh-core.mdc	848	unblock	restates-code	Retry once, then logs, alternative, docs, small trial, then report.	delete; duplicates AGENTS.md
+.cursor/skills/correct/SKILL.md	2478	whole	judgment	On repeated mistakes, encode a fix as architecture, types, lint, then tests, and write docs last.	ablate; generic procedure, not a repo invariant
+.cursor/skills/principle-encode-lessons-in-structure/SKILL.md	558	whole	judgment	A repeated instruction should become a lint, flag, or script.	ablate
+.cursor/skills/principle-fix-root-causes/SKILL.md	1821	whole	judgment	When debugging, fix the first wrong decision rather than the symptom.	ablate
+.cursor/skills/principle-laziness-protocol/SKILL.md	552	whole	judgment	One source of truth; smallest change.	ablate
+.cursor/skills/principle-prove-it-works/SKILL.md	1371	whole	judgment	Verify the real artifact and script the check when you can.	ablate; the scripted half is scripts/check.sh plus CI
+.cursor/skills/principle-subtract-before-you-add/SKILL.md	909	whole	judgment	Remove complexity before adding any.	ablate
+.cursor/skills/principle-test-behavior-not-implementation/SKILL.md	2614	whole	judgment	Tests should fail when observable behavior breaks and pass when only internals change.	ablate; grader mutation probe measures this, the prose stays only if the ablation keeps it
+ATTRIBUTION.md	354	mit-notice	judgment	MIT notice for skill text copied from pstack.	keep; legal attribution, identical in every arm, not part of the text under test
+CLOUD_KIT.md	432	overlay-steps	restates-code	Install steps copy cloud-kit.tar.gz and a cloud-kit/ directory.	delete; this repo has neither the tarball nor that directory
+CLOUD_KIT.md	432	no-falcon-data	enforceable	Do not commit labels.sqlite, kg.sqlite, .env, or strategy notes.	delete; scripts/check.sh forbidden-files already fails the named files
+README.md	12	title	judgment	Project title: tinyboard.	keep; not an agent rule
