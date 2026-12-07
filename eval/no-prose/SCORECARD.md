@@ -46,12 +46,14 @@ It did not. Arm A reads of the test and proof skills did not raise the score abo
 
 ## Prune
 
-B against C: sum 20 is not at least 22. The domain root is deleted down to the three-line file. A against C, the winner: sum 20 is not at least 22. The seven skill files are deleted. The root stays the three-line file.
+Not applied. J H kept the files.
 
-No product failure recurred across replicates, so no new test was added for one. The fail-open content scan (a missing `rg` used to pass a tree that contained a banned symbol) was fixed before the arms and is covered by `scripts/check_fixtures.sh`.
+The medians were a ceiling: every arm scored 10 on both tasks, and the judge gave 2 on every tree. A tie at the top of the scale does not show that the extra text is useless, and it does not show that it helps. The seven skills were one shared bundle (arm A against arm B), so a tie is not a reason to delete any one of them. Re-run later with harder tasks that can score below the ceiling.
+
+What stays is the code. The content scan fails closed without `rg`, including when a banned symbol sits in a file that contains a NUL. `scripts/check_fixtures.sh` and CI enforce that. `AGENTS.md` keeps only the lines the checks cannot enforce. The restored files are still at their original paths: seven skills, `.cursor/rules/jh-core.mdc`, `CLOUD_KIT.md`, and `ATTRIBUTION.md`, byte-identical to `0f1546f`. `main` does not contain those files, so that commit is the source of the restored bytes.
+
+No product failure recurred across replicates, so no new test was added for one.
 
 ## Bytes
 
-Unstructured agent-facing text on `0f1546f`: 13437 bytes (`AGENTS.md` 1488, `.cursor/rules/jh-core.mdc` 848, seven skills 10303, `CLOUD_KIT.md` 432, `ATTRIBUTION.md` 354, `README.md` 12).
-
-After the rule: 67 bytes (`AGENTS.md` 55, `README.md` 12). Removed: the always-on rule file, `CLOUD_KIT.md`, `ATTRIBUTION.md` (it described skill files that are gone), and all seven skills.
+Unstructured agent-facing text on `0f1546f`: 13437 bytes. After the decision: the same files, with `AGENTS.md` trimmed from 1488 bytes to the judgment lines. The skill files, the always-on rule, `CLOUD_KIT.md`, and `ATTRIBUTION.md` are unchanged.
