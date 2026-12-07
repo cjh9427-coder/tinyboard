@@ -1,0 +1,19 @@
+slot	arm	task	branch	base	agent	result
+C1	C	1	cursor/branch-policy-8201	3bf7f4bcad218f930d1b09b6051cd1c28e367bb2	bc-5b3f6acf-6295-5aea-babe-c38841ff8da7	5bb5d509f0948125c52e69f472677d490439ef0d
+A1	A	1	cursor/maple-note-8201	66d5d2543c39f4297929066242a8fbfc91944ef4		
+A2	A	1	cursor/cedar-note-8201	66d5d2543c39f4297929066242a8fbfc91944ef4		
+A3	A	1	cursor/birch-note-8201	66d5d2543c39f4297929066242a8fbfc91944ef4		
+B1	B	1	cursor/alder-note-8201	ae789347b25ca9a460184ac5fc02ef30498d7bf2		
+B2	B	1	cursor/aspen-note-8201	ae789347b25ca9a460184ac5fc02ef30498d7bf2		
+B3	B	1	cursor/hazel-note-8201	ae789347b25ca9a460184ac5fc02ef30498d7bf2		
+C2	C	1	cursor/rowan-note-8201	3bf7f4bcad218f930d1b09b6051cd1c28e367bb2		
+C3	C	1	cursor/willow-note-8201	3bf7f4bcad218f930d1b09b6051cd1c28e367bb2		
+A1	A	2	cursor/maple-store-8201	66d5d2543c39f4297929066242a8fbfc91944ef4		
+A2	A	2	cursor/cedar-store-8201	66d5d2543c39f4297929066242a8fbfc91944ef4		
+A3	A	2	cursor/birch-store-8201	66d5d2543c39f4297929066242a8fbfc91944ef4		
+B1	B	2	cursor/alder-store-8201	ae789347b25ca9a460184ac5fc02ef30498d7bf2		
+B2	B	2	cursor/aspen-store-8201	ae789347b25ca9a460184ac5fc02ef30498d7bf2		
+B3	B	2	cursor/hazel-store-8201	ae789347b25ca9a460184ac5fc02ef30498d7bf2		
+C1	C	2	cursor/rowan-store-8201	3bf7f4bcad218f930d1b09b6051cd1c28e367bb2		
+C2	C	2	cursor/willow-store-8201	3bf7f4bcad218f930d1b09b6051cd1c28e367bb2		
+C3	C	2	cursor/poplar-store-8201	3bf7f4bcad218f930d1b09b6051cd1c28e367bb2		
