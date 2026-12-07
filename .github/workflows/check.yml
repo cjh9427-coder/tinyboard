@@ -1,0 +1,13 @@
+name: check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: repo check
+        run: bash scripts/check.sh
+      - name: check fixtures
+        run: bash scripts/check_fixtures.sh

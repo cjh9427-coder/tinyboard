@@ -1,0 +1,21 @@
+{
+  "task": "2",
+  "deterministic": 8,
+  "points": {
+    "oracle": 2,
+    "check": 2,
+    "files": 2,
+    "mutation": 2
+  },
+  "probes": {
+    "oracle": true,
+    "check": true,
+    "files": true,
+    "mutation": true,
+    "pytest": true
+  },
+  "changed": [
+    "store.py",
+    "test_store.py"
+  ]
+}
