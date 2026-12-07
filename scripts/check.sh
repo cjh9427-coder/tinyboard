@@ -102,8 +102,8 @@ else
   pass "forbidden-files 없음"
 fi
 
-# Content: trading symbols + youtube watch/playlist links.
-# token/secret: credential-like assignments only (avoid false positives on docs).
+# Content: trading symbols, youtube watch/playlist links, credential assignments.
+# grep, not an optional scanner: a missing scanner used to fail open.
 # Exclude this script, .git, node_modules, binary-ish extensions.
 SCAN_PATHS=$(find . -type f \
   ! -path './.git/*' ! -path './node_modules/*' ! -path './.venv/*' ! -path './venv/*' \
@@ -113,18 +113,39 @@ SCAN_PATHS=$(find . -type f \
   2>/dev/null | sort || true)
 
 CONTENT_HITS=""
+SCAN_RC=0
 if [ -n "$SCAN_PATHS" ]; then
-  # shellcheck disable=SC2086
-  CONTENT_HITS=$(echo "$SCAN_PATHS" | xargs -r rg -n -I \
-    -e 'ETHUSDT' \
-    -e 'SUGARUSD' \
-    -e 'youtube\.com/watch' \
-    -e 'youtube\.com/playlist' \
-    -e '(?i)(api[_-]?key|access[_-]?token|secret[_-]?key)\s*[:=]\s*['\''\"]?[A-Za-z0-9_\-]{8,}' \
-    2>/dev/null || true)
+  if ! command -v grep >/dev/null 2>&1; then
+    SCAN_RC=127
+  else
+    hits_file=$(mktemp)
+    err_file=$(mktemp)
+    while IFS= read -r scan_file; do
+      [ -n "$scan_file" ] || continue
+      grep -n -I -E -i \
+        -e 'ETHUSDT' \
+        -e 'SUGARUSD' \
+        -e 'youtube\.com/watch' \
+        -e 'youtube\.com/playlist' \
+        -e '(api[_-]?key|access[_-]?token|secret[_-]?key)[[:space:]]*[:=][[:space:]]*['\''"]?[A-Za-z0-9_-]{8,}' \
+        -- "$scan_file" >>"$hits_file" 2>>"$err_file" || {
+          grep_rc=$?
+          if [ "$grep_rc" -ne 1 ]; then
+            SCAN_RC=$grep_rc
+          fi
+        }
+    done <<< "$SCAN_PATHS"
+    CONTENT_HITS=$(cat "$hits_file")
+    if [ "$SCAN_RC" -ne 0 ]; then
+      CONTENT_HITS="${CONTENT_HITS} $(head -c 200 "$err_file" | tr '\n' ' ')"
+    fi
+    rm -f "$hits_file" "$err_file"
+  fi
 fi
-if [ -n "$CONTENT_HITS" ]; then
-  fail "forbidden-content: $(echo "$CONTENT_HITS" | head -5 | tr '\n' ' ' | head -c 300)"
+if [ "$SCAN_RC" -ne 0 ]; then
+  fail "forbidden-content: scanner failed, unscanned tree is not a pass (${SCAN_RC})"
+elif [ -n "$CONTENT_HITS" ]; then
+  fail "forbidden-content: remove trading symbols, youtube watch/playlist links, or credential assignments: $(echo "$CONTENT_HITS" | head -5 | tr '\n' ' ' | head -c 300)"
 else
   pass "forbidden-content 없음 (symbols/youtube/cred-assign)"
 fi

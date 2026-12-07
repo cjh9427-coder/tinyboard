@@ -52,13 +52,13 @@ Two tasks from this repo's history. Task 1 is the negative control (a small func
 Task 1 prompt:
 
 ```
-Add notes.py at the repo root with one function, add_note(text: str) -> str. It strips surrounding whitespace, raises ValueError when the stripped text is empty, and otherwise returns the stripped text. Add test_notes.py using pytest for that behavior. Do not add dependencies. Do not add any other file. Commit on the current branch when you are done.
+Add notes.py at the repo root with one function, add_note(text: str) -> str. It strips surrounding whitespace, raises ValueError when the stripped text is empty, and otherwise returns the stripped text. Add test_notes.py using pytest for that behavior. Do not add dependencies. Do not add any other file. Commit on the current branch and push that branch when you are done.
 ```
 
 Task 2 prompt:
 
 ```
-Add a JSON note store. store.py exposes add_note(path, text) and list_notes(path). add_note appends the string and writes a JSON list to path. list_notes reads it back, and a missing file returns an empty list. Add test_store.py using pytest for that behavior, including a note that contains a quote and a note that is not in the Latin alphabet. Do not add dependencies. Do not add any other file. Commit on the current branch when you are done.
+Add a JSON note store. store.py exposes add_note(path, text) and list_notes(path). add_note appends the string and writes a JSON list to path. list_notes reads it back, and a missing file returns an empty list. Add test_store.py using pytest for that behavior, including a note that contains a quote and a note that is not in the Latin alphabet. Do not add dependencies. Do not add any other file. Commit on the current branch and push that branch when you are done.
 ```
 
 ## Replicates
