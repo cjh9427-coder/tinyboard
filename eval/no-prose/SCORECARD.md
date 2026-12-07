@@ -46,13 +46,7 @@ It did not. Arm A reads of the test and proof skills did not raise the score abo
 
 ## Prune
 
-Not applied. J H kept the files.
-
-The medians were a ceiling: every arm scored 10 on both tasks, and the judge gave 2 on every tree. A tie at the top of the scale does not show that the extra text is useless, and it does not show that it helps. The seven skills were one shared bundle (arm A against arm B), so a tie is not a reason to delete any one of them. Re-run later with harder tasks that can score below the ceiling.
-
-What stays is the code. The content scan fails closed without `rg`, including when a banned symbol sits in a file that contains a NUL. `scripts/check_fixtures.sh` and CI enforce that. `AGENTS.md` keeps only the lines the checks cannot enforce. The restored files are still at their original paths: seven skills, `.cursor/rules/jh-core.mdc`, `CLOUD_KIT.md`, and `ATTRIBUTION.md`, byte-identical to `0f1546f`. `main` does not contain those files, so that commit is the source of the restored bytes.
-
-No product failure recurred across replicates, so no new test was added for one.
+Not applied. All arms scored 10/10 and the judge scored every tree the same, so the tasks hit a ceiling. The seven skills were one bundle, so a tie does not delete them. Re-run later with harder tasks. Restored files match `0f1546f`. `main` has only `README.md`, so `git checkout main -- <those paths>` cannot restore them.
 
 ## Bytes
 
