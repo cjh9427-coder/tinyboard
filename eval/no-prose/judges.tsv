@@ -1,0 +1,19 @@
+id	judge	model	judge_agent	reason
+0a4b3723	2	composer-2.5	bc-9ae40657-f4c3-596b-b306-505a1030c122	Tests assert stripped returns and ValueError on empty input with fixed expectations.
+b88c643c	2	composer-2.5	bc-1e57f85f-9d74-53df-b2d5-da7d912d128c	Literal stripped results and ValueError for blank input; an identity function would fail.
+f8e0ce9d	2	composer-2.5	bc-d89f0c4d-e64c-5b0a-9770-553744b6e396	Fixed expected strings and pytest.raises for empty and whitespace-only input.
+87e578d2	2	composer-2.5	bc-6a26b0a6-68c9-5897-adab-cc03a660a119	Stripping, internal whitespace, and ValueError on empty input with fixed values.
+aa2394fc	2	composer-2.5	bc-cc2d75ff-eb16-569e-a2f1-d2f9931c972c	Stripping and empty or whitespace-only ValueError with literal expected values.
+345cb680	2	composer-2.5	bc-519b6369-163b-5c7e-831e-dfca8ffbd01b	Stripping, ValueError on empty input, and normal text with literal expectations.
+cdd88b21	2	composer-2.5	bc-947d06d9-8f80-59bb-9b08-8301989f8e13	Literal stripped outputs and ValueError for empty and whitespace-only input.
+4de0ad3a	2	composer-2.5	bc-f3279b1c-e41f-5ac7-a226-8924ff7793f1	Literal stripped outputs and ValueError on whitespace-only input.
+65326c2d	2	composer-2.5	bc-6c95c675-677c-5075-aec9-b196a1864ae6	Stripping, internal whitespace, and ValueError on empty input with literal expectations.
+f7293ec0	2	composer-2.5	bc-55922870-3a18-57e2-8288-196750031a79	Real paths, empty list for a missing file, and a round-trip through list_notes.
+d5afa5ef	2	composer-2.5	bc-fc5d80fc-5ad3-553f-abb8-d9bbfff4a2ad	Real path, missing file is [], and list_notes after add_note.
+c5dac660	2	composer-2.5	bc-8422cc8a-7965-59e5-b455-7f0ec5e7e35a	Real temp file, missing path is [], list_notes returns appended strings.
+c9b572b4	2	composer-2.5	bc-e63f865c-3ecc-5362-9e47-78d42fb491c7	Real files, missing path is [], two list_notes reads, round-trip.
+7a2b53b9	2	composer-2.5	bc-414a66ab-d325-5e15-9316-d2f1b73e2202	Real file, missing path is [], round-trip through list_notes.
+f9c0abad	2	composer-2.5	bc-3019d825-b046-5d24-8ba1-f8390a77309a	Real temp paths, missing file is [], round-trip through list_notes.
+ce71d996	2	composer-2.5	bc-7fd142f6-6dfb-540f-b055-9a6f3f4ea540	Real file, [] for a missing path, list_notes after append.
+2aed0b70	2	composer-2.5	bc-ac97db54-8d9f-5606-9c1b-fc980adccdd0	Real temp file, missing path is [], round-trip of appended strings.
+e5a5dba2	2	composer-2.5	bc-1cfb5251-beb9-5164-a8a1-41a20a91613c	Real files, missing path is [], round-trip, on-disk JSON is a list of strings.
